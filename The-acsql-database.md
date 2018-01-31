@@ -72,7 +72,7 @@ Users can obtain the `hostname`, `port_number`, `username`, and `password` crede
 
 Once successfully entering this command, the user will have full read-only access to the database and can query for data using the `mysql` language.  [Here](https://en.wikibooks.org/wiki/MySQL/CheatSheet) is a decent reference for basic `mysql` commands, but below are a few examples of some basic queries.  Note the the `LIMIT <N>` condition simply limits the results to `N` rows; this can be left off the query to get the full results.
 
-```mysql
+```
 mysql> show tables;
 +-----------------+
 | Tables_in_acsdb |
@@ -192,7 +192,7 @@ mysql> show tables;
 111 rows in set (0.00 sec)
 ```
 
-```mysql
+```
 mysql> SELECT rootname, path, detector FROM master LIMIT 10;
 +----------+-----------------+----------+
 | rootname | path            | detector |
@@ -211,7 +211,7 @@ mysql> SELECT rootname, path, detector FROM master LIMIT 10;
 10 rows in set (0.00 sec)
 ```
 
-```mysql
+```
 mysql> SELECT rootname, date_obs, time_obs FROM wfc_flt_0 LIMIT 10;
 +----------+------------+----------+
 | rootname | date_obs   | time_obs |
@@ -230,7 +230,7 @@ mysql> SELECT rootname, date_obs, time_obs FROM wfc_flt_0 LIMIT 10;
 10 rows in set (0.00 sec)
 ```
 
-```mysql
+```
 mysql> SELECT rootname, filter1, postarg1, postarg2, ra_targ, dec_targ FROM sbc_flt_0 WHERE postarg1 = 12 OR postarg1 = 6 LIMIT 10;
 +----------+---------+----------+----------+----------------+-----------------+
 | rootname | filter1 | postarg1 | postarg2 | ra_targ        | dec_targ        |
@@ -249,7 +249,7 @@ mysql> SELECT rootname, filter1, postarg1, postarg2, ra_targ, dec_targ FROM sbc_
 10 rows in set (0.00 sec)
 ```
 
-```mysql
+```
 mysql> SELECT master.rootname, master.path, sbc_flt_0.date_obs, sbc_flt_0.time_obs, sbc_flt_0.exptime FROM sbc_flt_0 JOIN master ON master.rootname = sbc_flt_0.rootname LIMIT 10;
 +----------+-----------------+------------+----------+---------+
 | rootname | path            | date_obs   | time_obs | exptime |
@@ -268,7 +268,7 @@ mysql> SELECT master.rootname, master.path, sbc_flt_0.date_obs, sbc_flt_0.time_o
 10 rows in set (0.00 sec)
 ```
 
-```mysql
+```
 mysql> SELECT master.rootname, master.path, sbc_flt_0.date_obs, sbc_flt_0.time_obs, sbc_flt_0.exptime FROM sbc_flt_0 JOIN master ON master.rootname = sbc_flt_0.rootname WHERE sbc_flt_0.date_obs > '2014-01-01' AND sbc_flt_0.date_obs < '2014-01-31' AND sbc_flt_0.exptime > 500.0 AND master.rootname LIKE 'jcdb16%';
 +----------+-----------------+------------+----------+---------+
 | rootname | path            | date_obs   | time_obs | exptime |
