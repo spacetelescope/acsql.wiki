@@ -365,4 +365,12 @@ rootnames, paths, date_obs, time_obs, exptimes = zip(*results)
 
 ## Web Form <a name='web'></a>
 
-The `acsql` web application ([https://acsql.stsci.edu/](https://acsql.stsci.edu/))
+The `acsql` web application ([https://acsql.stsci.edu/](https://acsql.stsci.edu/)) contains an online `acsdb` interface.  Users can eacces this by selecting the `Query form` button or the `Database` option (shown in red):
+
+![acsql-website](https://i.imgur.com/fuOffGI.png)
+
+This will bring up a query form (shown below) in which users can build a database query from selecting various options and/or filling out various form fields.  This is pretty self-explanatory and an exercise for the user to build their own query!  Users can select from various output formats, including an online HTML table, thumbnails of images from the result of the query, or a CSV file.
+
+![query-form](https://i.imgur.com/QwWM5va.png)
+
+Note that the query form only contains a subset of the header keywords, and thus should only be used for relatively simple queries.
